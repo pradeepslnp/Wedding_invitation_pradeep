@@ -180,14 +180,14 @@ const fx=(()=>{const c=$('#fx'),x=c.getContext('2d'),mob=innerWidth<700;let P=[]
  if(!RM)loop();return{start:()=>on=true,burst:(n=40,px=innerWidth/2,py=innerHeight/2)=>{if(!RM)for(let i=0;i<n;i++){const p=mk(px,py);p.v=-1+Math.random()*3;P.push(p)}}}})();
 /* ===== music ===== */
 safe('music',()=>{const a=$('#au'),b=$('#mus');let ctx,syn,loaded=false,playing=false,fade;
- const fadeTo=(v,done)=>{clearInterval(fade);fade=setInterval(()=>{const n=a.volume+(v>a.volume?.05:-.05);a.volume=Math.max(0,Math.min(1,n));if(Math.abs(a.volume-v)<.06){a.volume=v;clearInterval(fade);done&&done()}},60)};
+ const fadeTo=(v,done)=>{clearInterval(fade);let k=0;fade=setInterval(()=>{k++;const n=a.volume+(v>a.volume?.05:-.05);try{a.volume=Math.max(0,Math.min(1,n))}catch(e){}if(Math.abs(a.volume-v)<.06||k>20){try{a.volume=v}catch(e){}clearInterval(fade);done&&done()}},60)};let busy=false;
  function synth(){ctx=ctx||new AudioContext();const g=ctx.createGain();g.gain.value=.12;g.connect(ctx.destination);const sa=[0,2,4,7,9];let t=0;
   [130.8,196].forEach(f=>{const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=f;const l=ctx.createBiquadFilter();l.frequency.value=400;o.connect(l).connect(g);o.start()});
   const iv=setInterval(()=>{const n=sa[Math.random()*5|0]+(Math.random()<.4?12:0),o=ctx.createOscillator(),e=ctx.createGain();o.type='sine';o.frequency.value=523.25*2**(n/12);e.gain.setValueAtTime(0,ctx.currentTime);e.gain.linearRampToValueAtTime(.5,ctx.currentTime+.2);e.gain.linearRampToValueAtTime(0,ctx.currentTime+1.4);o.connect(e).connect(g);o.start();o.stop(ctx.currentTime+1.5)},900);syn={stop:()=>{clearInterval(iv);ctx.suspend()},go:()=>ctx.resume()};}
  let tried=false;const blobUrl=()=>{try{const s=atob(AUDIO.split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:'audio/mp4'}))}catch(e){return AUDIO}};
  async function fallback(){if(!tried){tried=true;try{a.src=AUDIO;a.addEventListener('loadedmetadata',()=>{a.currentTime=122},{once:true});await a.play();fadeTo(.7);return}catch(e){}}syn?syn.go():synth()}
- async function play(){b.classList.add('ld');try{if(!loaded){a.src=blobUrl();a.volume=0;loaded=true;a.addEventListener('loadedmetadata',()=>{a.currentTime=122},{once:true})}await a.play();fadeTo(.7)}catch(e){if(e.name=='NotAllowedError'){b.classList.remove('ld');return}await fallback()}b.classList.remove('ld');playing=true;b.textContent='❚❚';b.setAttribute('aria-label','Pause music')}
- function pause(){playing=false;b.textContent='♪';b.setAttribute('aria-label','Play music');fadeTo(0,()=>a.pause());syn&&syn.stop()}
+ async function play(){if(busy)return;busy=true;a.muted=false;b.classList.add('ld');try{if(!loaded){a.src=blobUrl();a.volume=0;loaded=true;a.addEventListener('loadedmetadata',()=>{a.currentTime=122},{once:true})}await a.play();fadeTo(.7)}catch(e){if(e.name=='NotAllowedError'){b.classList.remove('ld');busy=false;return}await fallback()}b.classList.remove('ld');busy=false;playing=true;b.textContent='❚❚';b.setAttribute('aria-label','Pause music')}
+ function pause(){playing=false;clearInterval(fade);a.pause();a.muted=true;b.textContent='♪';b.setAttribute('aria-label','Play music');syn&&syn.stop()}
  b.onclick=()=>playing?pause():play();window.startMusic=()=>{if(!playing)play()};
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){a.pause();syn&&syn.stop()}else if(playing){a.play().catch(()=>{});syn&&syn.go()}})});
 /* ===== progress ===== */
