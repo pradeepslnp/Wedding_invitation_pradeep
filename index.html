@@ -43,9 +43,9 @@ h2{font-size:clamp(30px,8vw,52px);font-weight:600;font-style:italic;color:var(--
 #mus.ld::after{content:'';position:absolute;inset:-5px;border:2px solid transparent;border-top-color:var(--lg);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 button:focus-visible{outline:3px solid var(--lg);outline-offset:3px}
 /* s2 */
-#s2{background:var(--iv)}#s2 svg{width:min(92vw,420px);height:auto;max-height:62svh;overflow:visible}
+#s2{background:var(--iv)}#s2 svg{width:min(92vw,380px);height:auto;max-height:48svh;overflow:visible}
 .p{fill:none;stroke-width:3;stroke-linecap:round}
-#rv2{position:absolute;bottom:7%;opacity:0;padding:0 20px}
+#rv2{position:relative;margin-top:28px;opacity:0;padding:0 20px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .pill{display:inline-block;border:1px solid var(--sage);border-radius:99px;padding:6px 14px;background:#fff8;font-family:'JetBrains Mono';font-size:12px;color:var(--ds)}.pill:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sage);margin-right:8px}
 /* s3 */
 #s3{background:var(--ch)}
@@ -102,7 +102,7 @@ button:focus-visible{outline:3px solid var(--lg);outline-offset:3px}
   <circle id="da" r="6" fill="#D9BC78"/><circle id="db" r="6" fill="#B7C8B2"/><circle id="sp" cx="150" cy="95" r="4" fill="none" stroke="#D9BC78" stroke-width="2" opacity="0"/>
   <text x="38" y="322" font-family="Jost" font-size="11" fill="#7A5A1E">Pradeep</text><text x="262" y="322" text-anchor="end" font-family="Jost" font-size="11" fill="#556B52">Navya</text>
  </svg>
- <div id="rv2"><h2 style="font-size:clamp(22px,6vw,32px)" data-t="tag2"></h2><div class="names foil" style="font-size:clamp(30px,9vw,46px)" data-t="pair2"></div><div class="pill" style="margin-top:8px">Connection established successfully ❤️</div></div>
+ <div id="rv2"><h2 style="font-size:clamp(22px,6vw,32px)" data-t="tag2"></h2><div class="names foil" style="font-size:clamp(26px,7.5vw,46px);white-space:nowrap" data-t="pair2"></div><div class="pill" style="margin-top:8px">Connection established successfully ❤️</div></div>
 </section>
 
 <section id="s3" aria-label="Announcement"><div class="tri trw">
@@ -115,9 +115,9 @@ button:focus-visible{outline:3px solid var(--lg);outline-offset:3px}
 <section id="s4" aria-label="Events"><div class="lights"></div>
  <h2 data-reveal="up">A celebration before forever</h2><p class="sub">Two days, one story</p>
  <div class="car" id="car" tabindex="0" aria-label="Events carousel">
-  <div class="sl"><div class="mono" style="color:var(--sage)">event[0]</div><div class="ic">🪔 🪔</div><h3>Reception</h3><p>Saturday, 5 December 2026</p><p class="sans">6:30 PM onwards</p></div>
-  <div class="sl"><div class="mono" style="color:var(--sage)">event[1]</div><div class="ic">🪷</div><h3>Muhurtham</h3><p>Sunday, 6 December 2026</p><p class="sans">8:00 AM – 9:00 AM</p></div>
-  <div class="sl"><div class="mono" style="color:var(--sage)">event[2]</div><div class="ic">❤️</div><h3>And then, forever</h3><p>Forever is not a temporary state.</p></div>
+  <div class="sl"><div class="ic">🪔 🪔</div><h3>Reception</h3><p>Saturday, 5 December 2026</p><p class="sans">6:30 PM onwards</p></div>
+  <div class="sl"><div class="ic">🪷</div><h3>Muhurtham</h3><p>Sunday, 6 December 2026</p><p class="sans">8:00 AM – 9:00 AM</p></div>
+  <div class="sl"><div class="ic">❤️</div><h3>And then, forever</h3><p>Forever is not a temporary state.</p></div>
  </div>
  <div class="nav"><button id="pv" aria-label="Previous">‹</button><i class="dot"></i><i class="dot"></i><i class="dot"></i><button id="nx" aria-label="Next">›</button></div>
  <p class="sans" style="margin-top:12px;font-size:11px">Swipe sideways to follow the story</p>
