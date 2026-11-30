@@ -36,8 +36,8 @@ h2{font-size:clamp(30px,8vw,52px);font-weight:600;font-style:italic;color:var(--
 .opened .flap{transform:rotateX(180deg)}
 .seal{position:absolute;left:50%;top:48%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--mar);border:2px solid #4a0a17;display:grid;place-items:center;color:var(--lg);font-size:26px;z-index:3;transition:transform 1s,opacity .8s}
 .opened .seal{transform:translateY(120px) rotate(40deg);opacity:0}
-.card{position:absolute;inset:8% 6%;background:var(--iv);display:grid;place-items:center;transform:translateY(0);transition:transform 1.2s .7s;z-index:1}
-.opened .card{transform:translateY(-70%) scale(1.25);z-index:4}
+.card{position:absolute;inset:8% 6%;background:var(--iv);display:grid;place-items:center;transform:translateY(0);opacity:0;transition:transform 1.2s .7s,opacity .4s .7s;z-index:1}
+.opened .card{transform:translateY(-70%) scale(1.25);opacity:1;z-index:4}
 /* music */
 #mus{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:var(--mar);color:var(--lg);font-size:20px;z-index:70;cursor:pointer;display:none}
 #mus.ld::after{content:'';position:absolute;inset:-5px;border:2px solid transparent;border-top-color:var(--lg);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
@@ -150,7 +150,7 @@ button:focus-visible{outline:3px solid var(--lg);outline-offset:3px}
 <script src="assets/gsap.min.js"></script>
 <script src="assets/ScrollTrigger.min.js"></script>
 <script>
-const AUDIO="assets/kaathalae-new.m4a";
+const AUDIO="assets/song.mp3";
 try{gsap.registerPlugin(ScrollTrigger)}catch(e){}
 /* ===== config ===== */
 const C={groom:'Pradeep S',bride:'Navya K',pair:'Pradeep & Navya',pair2:'Pradeep S ❤️ Navya K',open:'A special invitation awaits you ❤️',tag2:'Two different journeys. One beautiful destination.',
